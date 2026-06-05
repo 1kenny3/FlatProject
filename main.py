@@ -7,6 +7,8 @@ def min_page(page: ft.Page):
     page.title = "Мое приложение"
 
     text_hello = ft.Text(value="Дарова")
+    greeting_history = []
+    history_text = ft.Text(value="История приветсвий:")
 
     def on_button_click(_):
         if name_input.value:
@@ -16,6 +18,8 @@ def min_page(page: ft.Page):
             text_hello.value = f"{formatted_time} Дарова {name}"
             name_input.value = None
             text_hello.color = None
+            greeting_history.append(name)
+            history_text.value = "История приветсвий:\n" + "\n".join(greeting_history)
         else:
             text_hello.value = "Введи имя"
             text_hello.color = ft.Colors.RED
@@ -25,7 +29,13 @@ def min_page(page: ft.Page):
         "send", icon=ft.Icons.SEND, on_click=on_button_click
     )
 
-    page.add(text_hello, name_input, button_elevated)
+    def clear_history(_):
+        greeting_history.clear()
+        history_text.value = "История приветсвий:"
+
+    clear_button = ft.IconButton(icon=ft.Icons.DELETE, on_click=clear_history)
+
+    page.add(text_hello, name_input, button_elevated, clear_button, history_text)
 
 
 ft.run(min_page)
