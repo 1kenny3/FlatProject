@@ -20,11 +20,14 @@ def min_page(page: ft.Page):
             text_hello.color = None
             greeting_history.append(name)
             history_text.value = "История приветсвий:\n" + "\n".join(greeting_history)
+            history_text.color = None
         else:
             text_hello.value = "Введи имя"
             text_hello.color = ft.Colors.RED
 
-    name_input = ft.TextField(on_submit=on_button_click)
+    name_input = ft.TextField(
+        label="Введи имя", on_submit=on_button_click, autofocus=True
+    )
     button_elevated = ft.ElevatedButton(
         "send", icon=ft.Icons.SEND, on_click=on_button_click
     )
@@ -33,9 +36,43 @@ def min_page(page: ft.Page):
         greeting_history.clear()
         history_text.value = "История приветсвий:"
 
-    clear_button = ft.IconButton(icon=ft.Icons.DELETE, on_click=clear_history)
+    clear_button = ft.ElevatedButton(
+        "Удалить историю", icon=ft.Icons.DELETE, on_click=clear_history
+    )
 
-    page.add(text_hello, name_input, button_elevated, clear_button, history_text)
+    def delete_last(_):
+        if greeting_history:
+            greeting_history.pop()
+            history_text.value = "История приветсвий:\n" + "\n".join(greeting_history)
+            history_text.color = None
+        else:
+            history_text.value = "Удалять нечего"
+            history_text.color = ft.Colors.RED
+
+    delete_button = ft.ElevatedButton(
+        "Удалить последнее", icon=ft.Icons.DELETE, on_click=delete_last
+    )
+
+    def sorted_click(_):
+        if greeting_history:
+            greeting_history.sort()
+            history_text.value = "История приветсвий:\n" + "\n".join(greeting_history)
+        else:
+            history_text.value = "Сортировать нечего"
+            history_text.color = ft.Colors.RED
+
+    sorted_button = ft.ElevatedButton(
+        "Сортировать по алфавиту", icon=ft.Icons.SORT, on_click=sorted_click
+    )
+    input_row = ft.Row([name_input, button_elevated])
+    page.add(
+        text_hello,
+        input_row,
+        history_text,
+        sorted_button,
+        delete_button,
+        clear_button,
+    )
 
 
 ft.run(min_page)
